@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Win Condition</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">OpenAI Build Week Developer Tool</p>
+        <h1>Win Condition</h1>
+      </div>
+      <div class="status-strip" aria-live="polite">
+        <span id="serverStatus">Checking server</span>
+        <span id="aiStatus">Demo mode</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="input-pane" aria-label="Submission inputs">
+        <div class="section-heading">
+          <h2>Submission Brief</h2>
+          <button id="loadSample" type="button">Load Sample</button>
+        </div>
+
+        <label>
+          Project title
+          <input id="title" autocomplete="off">
+        </label>
+
+        <label>
+          Track
+          <select id="track">
+            <option>Developer Tools</option>
+            <option>Work & Productivity</option>
+            <option>Apps for Your Life</option>
+            <option>Education</option>
+          </select>
+        </label>
+
+        <label>
+          Real audience
+          <textarea id="audience" rows="3"></textarea>
+        </label>
+
+        <label>
+          Problem
+          <textarea id="problem" rows="4"></textarea>
+        </label>
+
+        <label>
+          Solution
+          <textarea id="solution" rows="4"></textarea>
+        </label>
+
+        <label>
+          Codex collaboration evidence
+          <textarea id="codexUsage" rows="4"></textarea>
+        </label>
+
+        <label>
+          GPT-5.6 usage
+          <textarea id="gptUsage" rows="3"></textarea>
+        </label>
+
+        <label>
+          Differentiator
+          <textarea id="differentiator" rows="3"></textarea>
+        </label>
+
+        <label>
+          Demo plan
+          <textarea id="demoPlan" rows="3"></textarea>
+        </label>
+
+        <label>
+          Repository readiness
+          <textarea id="repositoryReadiness" rows="3"></textarea>
+        </label>
+
+        <label>
+          Known risks
+          <textarea id="risks" rows="3"></textarea>
+        </label>
+
+        <div class="actions">
+          <label class="toggle">
+            <input id="aiMode" type="checkbox">
+            Use GPT-5.6 critique when server key is available
+          </label>
+          <button id="analyze" class="primary" type="button">Analyze</button>
+        </div>
+      </section>
+
+      <section class="output-pane" aria-label="Analysis results">
+        <div class="score-hero">
+          <div>
+            <p class="eyebrow">Predicted Judging Outcome</p>
+            <h2 id="readiness">Run the analysis</h2>
+            <p id="judgeReasoning" class="judge-reasoning">Win Condition will think like a Build Week judge.</p>
+          </div>
+          <div class="dial" aria-label="Overall score">
+            <span id="average">--</span>
+            <small>% win</small>
+          </div>
+        </div>
+
+        <section class="demo-strip" aria-label="Demo run checklist">
+          <div>
+            <p class="eyebrow">Demo Run</p>
+            <h3>Show the judge what changed</h3>
+          </div>
+          <ol>
+            <li>Predict outcome</li>
+            <li>Generate packet</li>
+            <li>Show probability lift</li>
+            <li>Open storyboard</li>
+          </ol>
+        </section>
+
+        <div id="scoreGrid" class="score-grid"></div>
+
+        <div class="tabs" role="tablist" aria-label="Generated assets">
+          <button class="tab active" data-tab="strategy" type="button">Strategy</button>
+          <button class="tab" data-tab="actions" type="button">Interventions</button>
+          <button class="tab" data-tab="checklist" type="button">Checklist</button>
+          <button class="tab" data-tab="demo" type="button">Demo Script</button>
+          <button class="tab" data-tab="readme" type="button">README</button>
+        </div>
+
+        <section id="strategyPanel" class="panel"></section>
+        <section id="actionsPanel" class="panel hidden"></section>
+        <section id="checklistPanel" class="panel hidden"></section>
+        <section id="demoPanel" class="panel hidden"></section>
+        <section id="readmePanel" class="panel hidden"></section>
+
+        <div class="export-row">
+          <button id="applyUpgrade" type="button">Apply Strategist Upgrade</button>
+          <button id="runAutopilot" type="button">Generate Winning Packet</button>
+          <button id="copyAsset" type="button">Copy Active Asset</button>
+          <button id="downloadJson" type="button">Download Analysis JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
